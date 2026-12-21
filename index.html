@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="習慣">
+<meta name="robots" content="noindex">
+<title>習慣</title>
+<style>
+  html, body { margin:0; height:100%; background:#f6f5f2; }
+  body { padding-top:env(safe-area-inset-top); box-sizing:border-box; }
+  iframe { border:0; width:100%; height:100%; display:block; }
+  #msg { font:15px -apple-system,"Hiragino Sans",sans-serif; color:#888; padding:24px; }
+</style>
+</head>
+<body>
+<div id="msg"></div>
+<script>
+// habit-stack のウェブアプリを中に表示するだけのページ。
+// 合言葉はこのファイルには書かず、URL の # の後ろ（#k=…）から読む。# 以降はサーバーに送られない。
+const EXEC = 'https://script.google.com/macros/s/AKfycbwL8TJWnX4vqf59GsJy_opI3xw76AxQdNBwXLntUzyEDa5KA-tQZRjOpbXRdqu3ZEiL/exec';
+const k = new URLSearchParams(location.hash.slice(1)).get('k');
+if (!k) {
+  document.getElementById('msg').textContent = 'URL の最後に #k=合言葉 を付けて開いてください。';
+} else {
+  document.getElementById('msg').remove();
+  const f = document.createElement('iframe');
+  f.src = EXEC + '?k=' + encodeURIComponent(k);
+  f.allow = 'vibrate';
+  document.body.appendChild(f);
+}
+</script>
+</body>
+</html>
